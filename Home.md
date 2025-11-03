@@ -138,7 +138,7 @@ local bleeding = exports['QC-AdvancedMedic']:GetBleedingLevel()
 > [!NOTE]
 > **Production Readiness**
 >
-> Core systems work well, but healing bug prevents full wound lifecycle. Suitable for roleplay servers where medics manually manage treatments.
+> All core systems are functional. The bandage maintenance mechanic requires ongoing wound care, making it ideal for roleplay servers emphasizing realistic medical treatment.
 
 ---
 
