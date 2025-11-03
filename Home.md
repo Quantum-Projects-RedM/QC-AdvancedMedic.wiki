@@ -159,7 +159,7 @@ local bleeding = exports['QC-AdvancedMedic']:GetBleedingLevel()
 
 **Created by**: [Artmines](https://github.com/Artmines)  
 **Organization**: [Quantum Projects](https://discord.gg/kJ8ZrGM8TS)  
-**Framework**: [RSG-Core (RedM)](https://github.com/Rexshack-RedM)  
+**Framework**: [RSG-Core (RedM) ](https://github.com/Rexshack-RedM) 
 **Platform**: [CFX.re](https://redm.net/)
 
 See [CONTRIBUTORS.md](https://github.com/Quantum-Projects-RedM/QC-AdvancedMedic/blob/main/CONTRIBUTORS.md) for all contributors.
@@ -169,12 +169,14 @@ See [CONTRIBUTORS.md](https://github.com/Quantum-Projects-RedM/QC-AdvancedMedic/
 ## 📞 Support & Community
 
 - **Discord**: [Quantum Projects](https://discord.gg/kJ8ZrGM8TS)
-
 - **GitHub Issues**: [Report Bugs](https://github.com/Quantum-Projects-RedM/QC-AdvancedMedic/issues)
-
 - **GitHub Discussions**: [Ask Questions](https://github.com/Quantum-Projects-RedM/QC-AdvancedMedic/discussions)
 
 ---
 
 **Last Updated**: November 3, 2025  
 **Documentation Version**: 1.0
+
+---
+
+**[Next: Architecture →](Architecture)**
