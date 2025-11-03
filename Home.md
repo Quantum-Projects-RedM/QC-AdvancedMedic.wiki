@@ -125,10 +125,10 @@ local bleeding = exports['QC-AdvancedMedic']:GetBleedingLevel()
 
 ## ⚠️ Important Notes
 
-> [!CAUTION]
-> **Critical Bug - Healing System Non-Functional**
+> [!NOTE]
+> **Wound Healing Mechanic**
 >
-> Wounds cannot automatically heal to scars because bandages expire (3-12 min) before healing completes (10-40 min). See [Known Issues](Known-Issues) for workarounds and planned fixes.
+> Wounds require **active bandage maintenance** to heal into scars. Bandages must be replaced regularly (every 3-12 min) during the healing period (10-40 min). This encourages realistic medical roleplay and ongoing patient care.
 
 > [!WARNING]
 > **Performance Warning**
@@ -159,7 +159,7 @@ local bleeding = exports['QC-AdvancedMedic']:GetBleedingLevel()
 
 **Created by**: [Artmines](https://github.com/Artmines)  
 **Organization**: [Quantum Projects](https://discord.gg/kJ8ZrGM8TS)  
-**Framework**: [RSG-Core (RedM) ](https://github.com/Rexshack-RedM) 
+**Framework**: [RSG-Core (RedM)](https://github.com/Rexshack-RedM)  
 **Platform**: [CFX.re](https://redm.net/)
 
 See [CONTRIBUTORS.md](https://github.com/Quantum-Projects-RedM/QC-AdvancedMedic/blob/main/CONTRIBUTORS.md) for all contributors.
