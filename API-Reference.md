@@ -79,6 +79,34 @@ RegisterNetEvent('QC-AdvancedMedic:client:ShowInspectionPanel')
 -- Hide inspection UI
 RegisterNetEvent('QC-AdvancedMedic:client:HideInspectionPanel')
 ```
+### Doctor Bag Tools (v0.2.9+)
+
+```lua
+-- Tool usage result from server (success/failure with inventory validation)
+RegisterNetEvent('QC-AdvancedMedic:client:ToolUsageResult')
+
+-- Updated medic inventory after tool usage
+RegisterNetEvent('QC-AdvancedMedic:client:UpdateMedicInventory')
+```
+
+**NUI Callback:**
+```lua
+-- Client-side callback for NUI doctor bag tool usage
+RegisterNUICallback('medical-action', function(data, cb)
+    -- data.action = 'use-tool'
+    -- data.target = tool action (e.g., 'smelling-salts', 'stethoscope', 'laudanum')
+    -- data.playerId = target patient ID
+    cb({status = 'pending', message = 'Processing...'})
+end)
+```
+
+**Tool Actions:**
+- `smelling-salts` → `revive_unconscious` (consumable)
+- `stethoscope` → `check_heart_lungs` (non-consumable)
+- `thermometer` → `check_temperature` (non-consumable)
+- `field-kit` → `emergency_surgery` (consumable)
+- `laudanum` → `medicine_laudanum` (consumable, routes through medicine system)
+- `whiskey` → `medicine_whiskey` (consumable, routes through medicine system)
 
 ---
 
@@ -138,6 +166,30 @@ RegisterNetEvent('QC-AdvancedMedic:server:SetHealth')
 -- Death inventory wipe
 RegisterNetEvent('QC-AdvancedMedic:server:deathactions')
 ```
+
+### Doctor Bag Tools (v0.2.9+)
+
+```lua
+-- Use doctor bag tool (validates inventory, removes item if consumable)
+RegisterNetEvent('QC-AdvancedMedic:server:UseDoctorBagTool')
+-- Parameters: toolAction (string), targetPlayerId (string)
+-- Triggers: QC-AdvancedMedic:client:ToolUsageResult on success/failure
+
+-- Refresh medic's inventory after item usage
+RegisterNetEvent('QC-AdvancedMedic:server:RefreshMedicInventory')
+-- Sends updated inventory to client via UpdateMedicInventory event
+```
+
+**Flow:**
+1. Medic opens doctor bag (inventory checked when `/inspect` command runs)
+2. Medic clicks tool → `medical-action` NUI callback → `UseDoctorBagTool` server event
+3. Server validates inventory:
+   - **Consumable items**: Attempts `RemoveItem()`, returns failure if not in inventory
+   - **Non-consumable items**: Checks `GetItemByName()`, returns failure if missing
+   - **Medicine items**: Routes to existing medicine system after inventory check
+4. Server returns result via `ToolUsageResult` event
+5. Client displays notification (success/failure message)
+6. If inventory changed, client triggers `RefreshMedicInventory` to update NUI
 
 ---
 
