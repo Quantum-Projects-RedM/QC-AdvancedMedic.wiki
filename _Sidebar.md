@@ -16,20 +16,21 @@
 ### ⚙️ Configuration
 
 5. **[Configuration](Configuration)**
-6. **[API Reference](API-Reference)**
+6. **[Translation System](Translation-System)**
+7. **[API Reference](API-Reference)**
 
 ---
 
 ### 🛠️ Development
 
-7. **[Extending the System](Extending-the-System)**
-8. **[Performance Optimization](Performance-Optimization)**
+8. **[Extending the System](Extending-the-System)**
+9. **[Performance Optimization](Performance-Optimization)**
 
 ---
 
 ### ⚠️ Support
 
-9. **[Known Issues](Known-Issues)**
+10. **[Known Issues](Known-Issues)**
 
 ---
 
@@ -41,4 +42,4 @@
 
 ---
 
-**v0.2.9-beta**
+**v0.3.1-alpha**
